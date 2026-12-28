@@ -210,7 +210,7 @@ $('hn').replaceChildren(...L.slice(0,3).map(x=>mk('a',{href:'#news'},mk('strong'
 const old=-left(N.checked);$('nc').textContent=`${md(N.checked)}에 확인한 내용입니다.`+(old>14?' 확인한 지 오래되어 달라졌을 수 있습니다.':'');
 $('nl').replaceChildren(...N.news.map(x=>mk('article',{},mk('div',{className:'h'},mk('strong',{className:x.st==='확정'?'ok':'',textContent:x.st}),mk('span',{textContent:x.k}),mk('span',{textContent:x.from})),mk('b',{className:'t',textContent:x.t}),mk('p',{textContent:x.b}),mk('p',{className:'do',textContent:x.do}),...(/^https:\/\//.test(x.u)?[mk('a',{href:x.u,target:'_blank',rel:'noopener',textContent:'자료: '+x.s})]:[]))))};
 $('nf').append(...NF.map(([k,n])=>{const b=mk('button',{type:'button',textContent:n,onclick(){S.nw[k]=!S.nw[k];if(S.nw[k]&&k==='g')S.nw.s=false;if(S.nw[k]&&k==='s')S.nw.g=false;p();news();save()}});b.dataset.w=k;return b}));const p=()=>[...$('nf').children].forEach(b=>b.setAttribute('aria-pressed',!!S.nw[b.dataset.w]));p();$('nm').onclick=()=>{all=true;news()};
-fetch('news.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{N=j;news()}).catch(()=>{$('nc').textContent='소식을 불러오지 못했습니다. 새로고침해 주세요.';$('nn').hidden=true;$('nm').hidden=true;$('hs').hidden=true});
+fetch('news.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{N=j;news()}).catch(()=>{$('nc').textContent='소식을 불러오지 못했습니다. 새로고침해 주세요.';$('nn').hidden=true;$('nm').hidden=true;$('hs').hidden=true});
 chk();rowsM();rowsC();mon();rowsW();go(S.tab);route();addEventListener('hashchange',route);drawI();drawM();
 };
 boot();
